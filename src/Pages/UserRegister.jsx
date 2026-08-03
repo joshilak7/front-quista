@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { setUserLoggedIn } from "../utils/auth";
 
 const UserRegister = () => {
   const navigate = useNavigate();
@@ -23,6 +24,7 @@ const UserRegister = () => {
       },
     );
     console.log(res);
+    setUserLoggedIn(true);
     navigate("/");
   }
   return (
