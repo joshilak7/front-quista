@@ -93,10 +93,12 @@ const Save = () => {
       }));
 
       if (isSaved) {
-        setSavedReels((prev) => prev.filter((item) => {
-          const id = item.food?._id || item._id;
-          return id !== reelId;
-        }));
+        setSavedReels((prev) =>
+          prev.filter((item) => {
+            const id = item.food?._id || item._id;
+            return id !== reelId;
+          }),
+        );
       } else {
         setSavedReels((prev) =>
           prev.map((item) => {
@@ -121,7 +123,9 @@ const Save = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-black text-white px-4">
         <div className="text-center">
-          <h2 className="text-xl sm:text-2xl font-semibold mb-4">Loading saved reels...</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mb-4">
+            Loading saved reels...
+          </h2>
           <p className="text-gray-400 text-sm sm:text-base">Please wait</p>
         </div>
       </div>
@@ -212,13 +216,13 @@ const Save = () => {
                     >
                       <Bookmark
                         size={18}
-                        className={isSaved ? "fill-yellow-400 text-yellow-400" : ""}
+                        className={
+                          isSaved ? "fill-yellow-400 text-yellow-400" : ""
+                        }
                       />
                       {isSaved ? "Saved" : "Save"}
                     </button>
-                    <button
-                      className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-white transition hover:bg-white/20"
-                    >
+                    <button className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-white transition hover:bg-white/20">
                       <MessageCircle size={18} /> Comment
                     </button>
                   </div>

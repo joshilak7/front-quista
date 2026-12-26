@@ -49,10 +49,6 @@ function Profile() {
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-4">
               <h1 className="text-3xl font-semibold">{posts[0].admin.name}</h1>
-
-              <button className="px-5 py-2 rounded-lg bg-gray-200 hover:bg-gray-300">
-                Follow
-              </button>
             </div>
 
             <div className="flex gap-8 mt-6 text-lg">

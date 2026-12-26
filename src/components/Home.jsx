@@ -30,7 +30,22 @@ function Home() {
       console.log(err);
     }
   }
+  async function deleteItem(id) {
+    try {
+      const res = await axios.delete("http://localhost:3000/api/delete", {
+        data: {
+          food: id,
+        },
+        withCredentials: true,
+      });
 
+      console.log(res.data);
+
+      setReels((prev) => prev.filter((item) => item._id !== id));
+    } catch (err) {
+      console.log(err);
+    }
+  }
   async function like(reel) {
     try {
       const res = await axios.post(
@@ -133,11 +148,6 @@ function Home() {
 
               <span>{reel.likecount}</span>
             </button>
-            <button className="flex flex-col items-center text-white">
-              <MessageCircle size={30} />
-
-              <span>{reel.commentcount}</span>
-            </button>
             <button
               onClick={() => save(reel)}
               className="flex flex-col items-center text-white"
@@ -156,6 +166,15 @@ function Home() {
           <div className="absolute bottom-10 left-5 text-white">
             <Link to={`/profile/${reel.admin}`}>
               <h2 className="font-bold">@{reel.adminname}</h2>
+            </Link>
+            <Link>
+              {" "}
+              <button
+                onClick={() => deleteItem(reel._id)}
+                className="mt-4 inline-flex items-center rounded-full border border-red-500/50 bg-red-500/20 px-5 py-2 text-sm font-semibold text-red-400 backdrop-blur-md transition-all duration-200 hover:bg-red-500 hover:text-white hover:shadow-lg hover:shadow-red-500/30 active:scale-95"
+              >
+                Delete
+              </button>
             </Link>
 
             <p>{reel.description}</p>
