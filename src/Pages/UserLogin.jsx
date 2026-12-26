@@ -13,7 +13,7 @@ const UserLogin = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:3000/api/user/login",
+        "https://backnd-quita-1.onrender.com/api/user/login",
         {
           email: email,
           password: password,

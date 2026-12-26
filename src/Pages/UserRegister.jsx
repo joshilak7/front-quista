@@ -13,7 +13,7 @@ const UserRegister = () => {
     const password = e.target.password.value;
 
     const res = await axios.post(
-      "http://localhost:3000/api/user/register",
+      "https://backnd-quita-1.onrender.com/api/user/register",
       {
         fullname: name,
         email: email,
