@@ -12,7 +12,7 @@ function Profile() {
     async function item() {
       try {
         const res = await axios.get(
-          `http://localhost:3000/api/food/item/${id}`,
+          `https://backnd-quita.onrender.com/api/food/item/${id}`,
           {
             withCredentials: true,
           },

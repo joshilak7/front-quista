@@ -14,7 +14,7 @@ function Home() {
 
   async function getReels() {
     try {
-      const res = await axios.get("http://localhost:3000/food", {
+      const res = await axios.get("https://backnd-quita.onrender.com/food", {
         withCredentials: true,
       });
 
@@ -32,12 +32,15 @@ function Home() {
   }
   async function deleteItem(id) {
     try {
-      const res = await axios.delete("http://localhost:3000/api/delete", {
-        data: {
-          food: id,
+      const res = await axios.delete(
+        "https://backnd-quita.onrender.com/api/delete",
+        {
+          data: {
+            food: id,
+          },
+          withCredentials: true,
         },
-        withCredentials: true,
-      });
+      );
 
       console.log(res.data);
 
@@ -49,7 +52,7 @@ function Home() {
   async function like(reel) {
     try {
       const res = await axios.post(
-        "http://localhost:3000/api/like",
+        "https://backnd-quita.onrender.com/api/like",
         {
           food: reel._id,
         },
@@ -84,7 +87,7 @@ function Home() {
   async function save(reel) {
     try {
       await axios.post(
-        "http://localhost:3000/api/save",
+        "https://backnd-quita.onrender.com/api/save",
         {
           food: reel._id,
         },

@@ -13,9 +13,12 @@ const Save = () => {
   useEffect(() => {
     async function fetchSavedReels() {
       try {
-        const res = await axios.get("http://localhost:3000/api/save", {
-          withCredentials: true,
-        });
+        const res = await axios.get(
+          "https://backnd-quita.onrender.com/api/save",
+          {
+            withCredentials: true,
+          },
+        );
 
         const items = res.data.fooditem || [];
         setSavedReels(items);
@@ -46,7 +49,7 @@ const Save = () => {
     const reelId = reel.food?._id || reel._id;
     try {
       await axios.post(
-        "http://localhost:3000/api/like",
+        "https://backnd-quita.onrender.com/api/like",
         { food: reelId },
         { withCredentials: true },
       );
@@ -81,7 +84,7 @@ const Save = () => {
     const reelId = reel.food?._id || reel._id;
     try {
       await axios.post(
-        "http://localhost:3000/api/save",
+        "https://backnd-quita.onrender.com/api/save",
         { food: reelId },
         { withCredentials: true },
       );

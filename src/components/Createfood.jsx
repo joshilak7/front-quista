@@ -30,9 +30,13 @@ const Createfood = () => {
     formData.append("video", file);
 
     try {
-      const n = await axios.post("http://localhost:3000/food", formData, {
-        withCredentials: true,
-      });
+      const n = await axios.post(
+        "https://backnd-quita.onrender.com/food",
+        formData,
+        {
+          withCredentials: true,
+        },
+      );
 
       alert("Food added successfully!");
       navigate("/");
