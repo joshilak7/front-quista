@@ -14,7 +14,7 @@ const AdminRegister = () => {
 
     try {
       const res = await axios.post(
-        "https://backnd-quita-1.onrender.com/api/admin/register",
+        "https://backnd-quita.onrender.com/api/admin/register",
         {
           name: name,
           email: email,

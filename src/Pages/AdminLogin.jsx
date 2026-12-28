@@ -13,7 +13,7 @@ const AdminLogin = () => {
 
     try {
       const res = await axios.post(
-        "https://backnd-quita-1.onrender.com/api/admin/login",
+        "https://backnd-quita.onrender.com/api/admin/login",
         {
           email: email,
           password: password,
